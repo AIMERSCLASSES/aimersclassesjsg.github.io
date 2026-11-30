@@ -1,1 +1,898 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIMERS CLASSES | October 2026 Current Affairs Test 2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f6fa;color:#172033}
+.header{background:linear-gradient(135deg,#0b3d91,#1565c0);color:#fff;padding:18px 15px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+.header h1{margin:0;font-size:28px;font-weight:800}
+.header p{margin:6px 0;font-size:15px}
+.exam-info{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:10px}
+.badge{background:rgba(255,255,255,.16);padding:7px 12px;border-radius:20px;font-size:13px}
+.main{max-width:1250px;margin:18px auto;padding:0 12px;display:grid;grid-template-columns:1fr 310px;gap:18px}
+.card{background:#fff;border-radius:12px;box-shadow:0 3px 15px rgba(0,0,0,.08);overflow:hidden}
+.question-area{padding:22px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e5e9ef;padding-bottom:13px;margin-bottom:20px}
+.qno{font-size:18px;font-weight:bold;color:#0b3d91}
+.timer{background:#fff0f0;color:#d60000;border:1px solid #ffcccc;padding:8px 14px;border-radius:8px;font-weight:bold;min-width:105px;text-align:center}
+.question{font-size:19px;line-height:1.55;font-weight:700;margin-bottom:20px}
+.option{display:block;margin:11px 0;padding:13px 15px;border:1px solid #dce2e8;border-radius:9px;cursor:pointer;background:#fff;transition:.2s}
+.option:hover{background:#f1f6ff;border-color:#6d9fe5}
+.option input{margin-right:10px;transform:scale(1.15)}
+.option.selected{background:#eaf2ff;border-color:#2772d6}
+.nav-buttons{display:flex;justify-content:space-between;gap:8px;margin-top:25px;flex-wrap:wrap}
+button{border:0;padding:11px 16px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:13px}
+.prev{background:#e9edf2;color:#333}.next{background:#1565c0;color:white}.review{background:#ff9800;color:white}
+.submit{background:#198754;color:white;width:100%;margin-top:15px;padding:13px}
+.palette{padding:18px}.palette h3{margin-top:0;color:#0b3d91}
+.legend{font-size:12px;margin:12px 0;line-height:1.8}
+.legend span{display:inline-block;width:14px;height:14px;vertical-align:middle;border-radius:3px;margin-right:4px}
+.answered-box{background:#28a745}.unanswered-box{background:#e9edf2}.review-box{background:#ff9800}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.qbtn{padding:8px 0;background:#e9edf2;color:#222;border-radius:6px;font-size:12px}
+.qbtn.answered{background:#28a745;color:#fff}.qbtn.reviewed{background:#ff9800;color:#fff}.qbtn.current{outline:3px solid #1565c0}
+.result{display:none;max-width:1100px;margin:25px auto;padding:20px}
+.result-card{background:#fff;padding:25px;border-radius:12px;box-shadow:0 3px 15px rgba(0,0,0,.1)}
+.score{font-size:30px;font-weight:bold;color:#0b3d91}
+.result-table{width:100%;border-collapse:collapse;margin-top:20px}
+.result-table th,.result-table td{border:1px solid #ddd;padding:9px;text-align:left}
+.result-table th{background:#edf3fb}
+.solution{margin-top:14px;padding:13px;background:#f6f8fb;border-left:4px solid #1565c0;border-radius:5px;line-height:1.5}
+.correct{color:#198754;font-weight:bold}.wrong{color:#d60000;font-weight:bold}.unattempted{color:#777;font-weight:bold}
+@media(max-width:850px){.main{grid-template-columns:1fr}.question-area{padding:16px}.question{font-size:17px}}
+@media(max-width:500px){.header h1{font-size:21px}.grid{grid-template-columns:repeat(8,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>AIMERS CLASSES</h1>
+<p>October 2026 Current Affairs — Test 2</p>
+<div class="exam-info">
+<div class="badge">100 Questions</div>
+<div class="badge">SSC CGL / SSC / Railway Level</div>
+<div class="badge">Correct: +1</div>
+<div class="badge">Wrong: −0.33</div>
+<div class="badge">Unattempted: 0</div>
+<div class="badge">Time: 60 Minutes</div>
+</div>
+</div>
+
+<div id="testArea" class="main">
+<div class="card">
+<div class="question-area">
+<div class="topbar">
+<div class="qno" id="qNumber">Question 1 of 100</div>
+<div class="timer" id="timer">60:00</div>
+</div>
+<div id="questionBox"></div>
+<div class="nav-buttons">
+<button class="prev" onclick="previousQuestion()">← Previous</button>
+<button class="review" onclick="toggleReview()">Mark Review</button>
+<button class="next" onclick="nextQuestion()">Next →</button>
+</div>
+</div>
+</div>
+
+<div class="card palette">
+<h3>Question Palette</h3>
+<div class="legend">
+<span class="answered-box"></span> Attempted &nbsp;&nbsp;
+<span class="unanswered-box"></span> Not Attempted<br>
+<span class="review-box"></span> Marked for Review
+</div>
+<div class="grid" id="palette"></div>
+<button class="submit" onclick="submitTest()">SUBMIT TEST</button>
+</div>
+</div>
+
+<div id="resultArea" class="result">
+<div class="result-card">
+<h2>AIMERS CLASSES — October Test 2 Result</h2>
+<div class="score" id="finalScore"></div>
+<p id="resultSummary"></p>
+<table class="result-table">
+<tr><th>Correct</th><th>Wrong</th><th>Unattempted</th><th>Score</th></tr>
+<tr>
+<td id="correctCount"></td>
+<td id="wrongCount"></td>
+<td id="unattemptedCount"></td>
+<td id="scoreCell"></td>
+</tr>
+</table>
+<h2>Answer &amp; Solution</h2>
+<div id="solutions"></div>
+</div>
+</div>
+
+<script>
+const questions = [
+
+{q:"Which organisation released India's first National Household Travel Survey in October 2026?",o:["NITI Aayog","MoSPI","NHAI","RBI"],a:1,s:"The Ministry of Statistics and Programme Implementation (MoSPI) released India's first National Household Travel Survey."},
+
+{q:"According to the National Household Travel Survey 2026, what percentage of workers commute by two-wheelers?",o:["23%","33%","43%","53%"],a:2,s:"The survey found that 43% of workers commute by two-wheelers."},
+
+{q:"Which state renamed Bhadohi district as Sant Ravidas Nagar Bhadohi in October 2026?",o:["Bihar","Uttar Pradesh","Madhya Pradesh","Rajasthan"],a:1,s:"Uttar Pradesh renamed Bhadohi district as Sant Ravidas Nagar Bhadohi."},
+
+{q:"The Registration of Births and Deaths (Amendment) Act, 2026 came into force on which date?",o:["1 October","5 October","10 October","15 October"],a:0,s:"The Act came into force on 1 October 2026."},
+
+{q:"Under the Registration of Births and Deaths Amendment Act, 2026, delayed registration beyond two years requires an order from whom?",o:["District Collector","Judicial Magistrate First Class","Gram Panchayat","Police Commissioner"],a:1,s:"Registration delayed beyond two years requires an order from a Judicial Magistrate First Class."},
+
+{q:"Which state published its Uniform Civil Code Act in the Gazette in October 2026?",o:["Assam","Gujarat","Uttarakhand","Haryana"],a:1,s:"Gujarat's UCC Act was published in the Gazette on 1 October 2026."},
+
+{q:"How many judges was the Supreme Court's working strength after the swearing-in of three new judges in October 2026?",o:["34","35","37","38"],a:2,s:"The Supreme Court's working strength increased to 37 out of its sanctioned strength of 38."},
+
+{q:"Who was sworn in as the Chief Justice of India in October 2026?",o:["Justice B.R. Gavai","Justice Surya Kant","Justice Sanjiv Khanna","Justice D.Y. Chandrachud"],a:1,s:"Justice Surya Kant became the Chief Justice of India."},
+
+{q:"Who was appointed Deputy Election Commissioner in October 2026?",o:["Prakash Rajpurohit","S.C.L. Das","Sunil Kumar","T.M. Balakrishnan Nair"],a:0,s:"IAS officer Prakash Rajpurohit was appointed Deputy Election Commissioner."},
+
+{q:"Prakash Rajpurohit was appointed Deputy Election Commissioner until which date?",o:["8 April 2028","8 April 2029","8 April 2030","31 October 2030"],a:2,s:"His tenure was fixed until 8 April 2030."},
+
+{q:"Who was elected to the Olympic Council of Asia Athletes Commission in October 2026?",o:["Manu Bhaker","Rajeshwari Kumari","P.V. Sindhu","Mirabai Chanu"],a:1,s:"Indian trap shooter Rajeshwari Kumari was elected to the OCA Athletes Commission."},
+
+{q:"Who became the second Indian member of the Olympic Council of Asia Athletes Commission after Shiva Keshavan?",o:["Rajeshwari Kumari","Neeraj Chopra","Abhinav Bindra","Saina Nehwal"],a:0,s:"Rajeshwari Kumari became the second Indian member after Shiva Keshavan."},
+
+{q:"Who was appointed Chair of UNESCO-IOC's Indian Ocean sub-commission IOCINDIO?",o:["S. Jaishankar","T.M. Balakrishnan Nair","Ashwini Vaishnaw","V. Narayanan"],a:1,s:"INCOIS Director T.M. Balakrishnan Nair was elected Chair of IOCINDIO."},
+
+{q:"Which organisation's Indian Ocean sub-commission elected T.M. Balakrishnan Nair as its Chair?",o:["UNESCO-IOC","UNEP","WMO","IMO"],a:0,s:"He was elected Chair of UNESCO-IOC's Indian Ocean sub-commission."},
+
+{q:"Who was appointed Chairman of ONGC in October 2026?",o:["Arun Kumar Singh","Sunil Kumar","Jatin Kumar Nayak","Rajesh Kumar Singh"],a:1,s:"Sunil Kumar was named ONGC Chairman by the Appointments Committee of the Cabinet."},
+
+{q:"Who was appointed CMD of IREDA in October 2026?",o:["Jatin Kumar Nayak","Sunil Kumar","Anup Bagchi","S.C.L. Das"],a:0,s:"Jatin Kumar Nayak took charge as Chairman and Managing Director of IREDA."},
+
+{q:"Which former MSME Secretary was appointed Chairperson of the Financial Services Institutions Bureau?",o:["Tuhin Kanta Pandey","S.C.L. Das","Sanjay Malhotra","Rajesh Kumar Singh"],a:1,s:"Former MSME Secretary S.C.L. Das was appointed FSIB Chairperson."},
+
+{q:"Who was named as the next Chief Secretary of Jammu and Kashmir in October 2026?",o:["Dr Sajjan Singh Yadav","Prakash Rajpurohit","Sunil Kumar","Sudhakar Dalela"],a:0,s:"Dr Sajjan Singh Yadav was named J&K Chief Secretary with effect from 1 November 2026 or his joining date."},
+
+{q:"Who was named Vice Chief of the Air Staff with effect from 1 November 2026?",o:["A.P. Singh","Inderpal Singh Walia","Ashutosh Dixit","Sandeep Singh"],a:1,s:"Air Marshal Inderpal Singh Walia was named Vice Chief of the Air Staff."},
+
+{q:"Who was appointed as the new Director General of ITBP with additional charge in October 2026?",o:["Sanjay Singhal","Shatrujeet Singh Kapoor","Rajesh Kumar Singh","Anil Chauhan"],a:0,s:"SSB Director General Sanjay Singhal received additional charge of ITBP Director General."},
+
+{q:"Who was named FICCI President-Elect for 2026-27?",o:["Anant Goenka","Vijay Sankar","Noel Tata","Sanjiv Puri"],a:1,s:"Sanmar Group Chairman Vijay Sankar was named FICCI President-Elect."},
+
+{q:"Who announced that she would step down as President of the European Central Bank in February 2027?",o:["Ursula von der Leyen","Christine Lagarde","Kristalina Georgieva","Ngozi Okonjo-Iweala"],a:1,s:"ECB President Christine Lagarde announced that she would step down on 7 February 2027."},
+
+{q:"Which bank received RBI approval for the merger of Emirates NBD's three Indian branches?",o:["HDFC Bank","RBL Bank","Kotak Mahindra Bank","Federal Bank"],a:1,s:"The RBI approved the merger of Emirates NBD's three Indian branches with RBL Bank."},
+
+{q:"Emirates NBD holds what percentage ownership in RBL Bank under the announced arrangement?",o:["40%","50%","60%","75%"],a:2,s:"Emirates NBD owns 60% of RBL Bank."},
+
+{q:"Which two financial institutions received RBI's no-objection for a merger in October 2026?",o:["SBI and PNB","REC and Power Finance Corporation","SIDBI and NABARD","RBI and SEBI"],a:1,s:"The RBI gave a no-objection to the merger of REC into Power Finance Corporation."},
+
+{q:"Which institution was approved as the strategic buyer of 60.72% of IDBI Bank?",o:["Fairfax unit 10955230 Canada Inc.","Tata Sons","Adani Enterprises","BlackRock"],a:0,s:"The CCEA approved Fairfax unit 10955230 Canada Inc. as the buyer of 60.72% of IDBI Bank."},
+
+{q:"What was the approximate value of the proposed IDBI Bank strategic sale approved in October 2026?",o:["₹22,878 crore","₹32,878 crore","₹42,878 crore","₹52,878 crore"],a:3,s:"The proposed transaction was valued at approximately ₹52,878 crore."},
+
+{q:"Which organisation conducted the 30th meeting of the Financial Stability and Development Council in October 2026?",o:["RBI","FSDC","SEBI","NABARD"],a:1,s:"The 30th FSDC meeting was chaired by Finance Minister Nirmala Sitharaman."},
+
+{q:"Who chaired the 30th meeting of the Financial Stability and Development Council?",o:["Piyush Goyal","Nirmala Sitharaman","Sanjay Malhotra","Ashwini Vaishnaw"],a:1,s:"Finance Minister Nirmala Sitharaman chaired the meeting."},
+
+{q:"Which institution inaugurated a Data Centre and Cybersecurity Training Institute at Jatni near Bhubaneswar?",o:["SEBI","RBI","NABARD","IRDAI"],a:1,s:"The RBI inaugurated its second data centre at Jatni near Bhubaneswar, Odisha."},
+
+{q:"The RBI's new Data Centre and Cybersecurity Training Institute at Jatni is located in which state?",o:["Jharkhand","West Bengal","Odisha","Chhattisgarh"],a:2,s:"Jatni is located near Bhubaneswar in Odisha."},
+
+{q:"What was the approximate cost of the RBI Data Centre inaugurated at Jatni in October 2026?",o:["₹69 crore","₹119 crore","₹169 crore","₹269 crore"],a:2,s:"The RBI facility at Jatni was inaugurated at a cost of ₹169 crore."},
+
+{q:"Which organisation released the trial Index of Services Production in October 2026?",o:["MoSPI","RBI","NITI Aayog","NHAI"],a:0,s:"MoSPI released the trial Index of Services Production on an experimental basis."},
+
+{q:"The trial Index of Services Production released in October 2026 used which base year?",o:["2011-12","2015-16","2022-23","2024-25"],a:3,s:"The experimental index used 2024-25 as its base year."},
+
+{q:"Who chaired the High Level Committee on Banking for Viksit Bharat constituted in October 2026?",o:["Suresh N. Patel","Urjit Patel","Shaktikanta Das","Raghuram Rajan"],a:0,s:"Former Central Vigilance Commissioner Suresh N. Patel chaired the committee."},
+
+{q:"What was the tenure of the High Level Committee on Banking for Viksit Bharat?",o:["Three months","Six months","Nine months","One year"],a:1,s:"The committee was given a six-month tenure."},
+
+{q:"Which country's currency swap framework was used for the rollover of the Maldives' first ₹30 billion drawdown?",o:["SAARC","ASEAN","BRICS","BIMSTEC"],a:0,s:"The rollover was carried out under the SAARC currency swap framework."},
+
+{q:"Which institution partnered with the Maldives Monetary Authority for the currency swap arrangement?",o:["SBI","RBI","EXIM Bank","NABARD"],a:1,s:"The Reserve Bank of India partnered with the Maldives Monetary Authority."},
+
+{q:"Which country held the presidency of the G7 in October 2026?",o:["Germany","France","Japan","Canada"],a:1,s:"France held the G7 presidency in 2026."},
+
+{q:"How much oil did G7 countries agree to release in October 2026 amid supply concerns?",o:["Up to 50 million barrels","Up to 75 million barrels","Up to 100 million barrels","Up to 150 million barrels"],a:2,s:"The G7 agreed to release up to 100 million barrels over four months."},
+
+{q:"Which organisation coordinated the proposed release of oil reserves by G7 countries?",o:["OPEC","International Energy Agency","World Bank","WTO"],a:1,s:"The International Energy Agency coordinated the proposed release."},
+
+{q:"Where was the Pre-COP31 meeting held in October 2026?",o:["India","Fiji","Brazil","Egypt"],a:1,s:"Pre-COP31 was held in Fiji from 5 to 8 October 2026."},
+
+{q:"Which city was selected to host COP31 in November 2026?",o:["Baku","Antalya","Dubai","Paris"],a:1,s:"Antalya in Türkiye was selected as the host city for COP31."},
+
+{q:"Who was the President of COP31 in 2026?",o:["Murat Kurum","António Guterres","Simon Stiell","Sultan Al Jaber"],a:0,s:"Murat Kurum served as COP31 President."},
+
+{q:"Which country held its first state visit to India by its Hereditary Prince in October 2026?",o:["Monaco","Liechtenstein","Luxembourg","Andorra"],a:1,s:"Hereditary Prince Alois of Liechtenstein made the country's first state visit to India."},
+
+{q:"Who is the Hereditary Prince of Liechtenstein who visited India in October 2026?",o:["Prince Albert II","Prince Alois","Prince Hans-Adam","Prince William"],a:1,s:"Prince Alois visited India from 25 to 28 October 2026."},
+
+{q:"Which country agreed with India to double bilateral trade by 2030 during its Prime Minister's visit in October 2026?",o:["Poland","Mexico","Canada","Brazil"],a:0,s:"India and Poland agreed to aim at doubling bilateral trade by 2030."},
+
+{q:"Who was the Prime Minister of Poland who visited India in October 2026?",o:["Mateusz Morawiecki","Donald Tusk","Andrzej Duda","Radoslaw Sikorski"],a:1,s:"Polish Prime Minister Donald Tusk visited India in October 2026."},
+
+{q:"Which country joined the Coalition for Disaster Resilient Infrastructure during Donald Tusk's visit?",o:["Poland","Japan","Germany","Australia"],a:0,s:"Poland joined the Coalition for Disaster Resilient Infrastructure (CDRI)."}, 
+
+{q:"Where was the 7th CICA Summit held in October 2026?",o:["Tashkent","Baku","Astana","Dushanbe"],a:1,s:"The 7th Conference on Interaction and Confidence Building Measures in Asia Summit was held in Baku, Azerbaijan."},
+
+{q:"Which declaration was adopted at the 7th CICA Summit?",o:["Delhi Declaration","Baku Declaration","Tashkent Declaration","Doha Declaration"],a:1,s:"The summit adopted the Baku Declaration."},
+
+{q:"Which country hosted the 25th SCO Council of Heads of Government meeting in October 2026?",o:["India","China","Tajikistan","Russia"],a:2,s:"The meeting was held in Dushanbe, Tajikistan."},
+
+{q:"Who represented India at the 25th SCO Council of Heads of Government meeting?",o:["S. Jaishankar","Rajnath Singh","Amit Shah","Piyush Goyal"],a:1,s:"Defence Minister Rajnath Singh represented India at the meeting."},
+
+{q:"Which country is scheduled to chair BRICS in 2027?",o:["India","China","Brazil","Russia"],a:1,s:"China is scheduled to chair BRICS in 2027."},
+
+{q:"What was the theme of the 12th BRICS Parliamentary Forum held in New Delhi?",o:["One Earth, One Family","Fostering Parliaments for People-Centric Development","Building a Sustainable Future","Global South for Peace"],a:1,s:"The theme was 'Fostering Parliaments for People-Centric Development'."},
+
+{q:"Which country won Brazil's presidential runoff election in October 2026?",o:["Jair Bolsonaro","Luiz Inacio Lula da Silva","Fernando Haddad","Michel Temer"],a:1,s:"Luiz Inacio Lula da Silva won the presidential runoff, securing a record fourth term."},
+
+{q:"Who was the runner-up against Lula da Silva in Brazil's October 2026 presidential runoff?",o:["Flavio Bolsonaro","Jair Bolsonaro","Geraldo Alckmin","Tarcisio de Freitas"],a:0,s:"Lula defeated Flavio Bolsonaro in the presidential runoff."},
+
+{q:"Which country signed Terms of Reference with India in October 2026 to begin Preferential Trade Agreement talks?",o:["Chile","Mexico","Argentina","Peru"],a:1,s:"India and Mexico signed the Terms of Reference to begin PTA negotiations."},
+
+{q:"Where was the 13th ASEAN Defence Ministers' Meeting-Plus held in October 2026?",o:["Bangkok","Cebu","Manila","Jakarta"],a:1,s:"The 13th ADMM-Plus was held in Cebu, Philippines."},
+
+{q:"What was the theme of the 13th ADMM-Plus meeting in 2026?",o:["Peace Through Cooperation","Navigating Our Future, Together","Security for All","One Region, One Vision"],a:1,s:"The theme was 'Navigating Our Future, Together'."},
+
+{q:"Which country was scheduled to chair ADMM-Plus in 2027?",o:["Singapore","Vietnam","Thailand","Indonesia"],a:0,s:"Singapore was scheduled to chair ADMM-Plus in 2027."},
+
+{q:"Which organisation removed Bulgaria, Côte d'Ivoire, DR Congo and Monaco from its grey list in October 2026?",o:["IMF","FATF","WTO","World Bank"],a:1,s:"The Financial Action Task Force removed these four countries from its grey list."},
+
+{q:"Who was the first Indian woman to receive the Oskar Klein Medal in October 2026?",o:["No Indian woman","Ashoke Sen","Gagandeep Kang","Tessy Thomas"],a:1,s:"Physicist Ashoke Sen received the 2026 Oskar Klein Medal and became the first Indian to receive it."},
+
+{q:"Which Indian scientist received the 2026 Oskar Klein Medal?",o:["C.N.R. Rao","Ashoke Sen","A.P.J. Abdul Kalam","Venkatraman Ramakrishnan"],a:1,s:"Theoretical physicist Ashoke Sen received the Oskar Klein Medal."},
+
+{q:"Which Indian Navy ship participated in the ASEAN-India Maritime Exercise AIME 2026 along with INS Kulish?",o:["INS Sahyadri","INS Vikrant","INS Chennai","INS Kolkata"],a:0,s:"INS Sahyadri and INS Kulish participated in AIME 2026."},
+
+{q:"What was the theme of the ASEAN-India Maritime Exercise AIME 2026?",o:["SAGAR Vision","Anchored in Trust, United at Sea","Ocean Partnership","Maritime Security for All"],a:1,s:"The exercise theme was 'Anchored in Trust, United at Sea'."},
+
+{q:"Which country was the first buyer of India's indigenous Akash surface-to-air missile system?",o:["Armenia","Tajikistan","Turkmenistan","Vietnam"],a:0,s:"Armenia became the first foreign buyer of the Akash missile system in 2022."},
+
+{q:"India confirmed the export of the Akash missile system to which two countries in October 2026?",o:["Nepal and Bhutan","Tajikistan and Turkmenistan","Iran and Iraq","Vietnam and Indonesia"],a:1,s:"India confirmed exports of Akash to Tajikistan and Turkmenistan."},
+
+{q:"Which DRDO laboratory flew a High-Altitude Platform System airship to 21 km in October 2026?",o:["ADRDE Agra","GTRE Bengaluru","LRDE Bengaluru","R&DE Pune"],a:0,s:"DRDO's Aerial Delivery Research and Development Establishment (ADRDE), Agra, flew the HAPS airship."},
+
+{q:"At what altitude did DRDO's HAPS airship fly in October 2026?",o:["11 km","16 km","21 km","31 km"],a:2,s:"The HAPS airship reached an altitude of 21 kilometres."},
+
+{q:"Which HAL division delivered its 2,000th aero-engine in October 2026?",o:["Nasik Division","Koraput Division","Lucknow Division","Bengaluru Division"],a:1,s:"HAL's Koraput Division in Odisha delivered its 2,000th aero-engine."},
+
+{q:"In which year was HAL's Koraput Division established?",o:["1956","1964","1972","1980"],a:1,s:"HAL's Koraput Division was established in 1964."},
+
+{q:"Which Coast Guard vessel was commissioned as the seventh of eight Adamya-class fast patrol vessels?",o:["ICGS Ajit","ICGS Saksham","ICGS Vigraha","ICGS Shoor"],a:0,s:"ICGS Ajit was commissioned on 9 October 2026."},
+
+{q:"Where will ICGS Ajit be based?",o:["Mumbai","Kochi","Okha","Paradip"],a:2,s:"ICGS Ajit will be based at Okha, Gujarat."},
+
+{q:"Which Indian Navy ship was commissioned as the third Mahe-class anti-submarine shallow water craft?",o:["INS Mangrol","INS Arnala","INS Androth","INS Mahe"],a:0,s:"INS Mangrol was commissioned at Naval Dockyard Mumbai."},
+
+{q:"Which Indian Army regiment won a Gold Medal at Exercise Cambrian Patrol 2026?",o:["Gorkha Regiment","Assam Regiment","Sikh Regiment","Rajputana Rifles"],a:1,s:"An Assam Regiment team won a Gold Medal at Exercise Cambrian Patrol in Wales."},
+
+{q:"Exercise Cambrian Patrol 2026 was conducted in which country?",o:["France","Germany","United Kingdom","Canada"],a:2,s:"The exercise was held in Wales, United Kingdom."},
+
+{q:"Where was the foundation stone of the ICMR Centre for High Altitude Medicine and Public Health Research laid?",o:["Leh","Keylong","Shimla","Dehradun"],a:1,s:"The centre is being established at Keylong in Lahaul-Spiti, Himachal Pradesh."},
+
+{q:"Which company supplied 450 Nagastra-1R loitering munitions to the Indian Army?",o:["Solar Defence and Aerospace","Bharat Dynamics Limited","HAL","Mazagon Dock"],a:0,s:"Nagpur-based Solar Defence and Aerospace supplied 450 Nagastra-1R loitering munitions."},
+
+{q:"Which two satellites of ISRO's SpaDeX mission re-entered Earth's atmosphere in October 2026?",o:["SDX01 and SDX02","GSAT-7A and GSAT-7B","NVS-01 and NVS-02","EOS-01 and EOS-02"],a:0,s:"SpaDeX satellites SDX01 and SDX02 re-entered the atmosphere on 12-13 October 2026."},
+
+{q:"India became the world's which country to demonstrate space docking technology through the SpaDeX mission?",o:["Second","Third","Fourth","Fifth"],a:2,s:"SpaDeX made India the fourth country to demonstrate space docking capability."},
+
+{q:"Which company announced plans to install a 156-qubit Heron quantum computer in Amaravati Quantum Valley?",o:["Google","IBM","Microsoft","Intel"],a:1,s:"IBM announced plans to install its 156-qubit Heron quantum computer in Amaravati Quantum Valley."},
+
+{q:"Amaravati Quantum Valley is located in which Indian state?",o:["Telangana","Andhra Pradesh","Karnataka","Tamil Nadu"],a:1,s:"Amaravati Quantum Valley is located in Andhra Pradesh."},
+
+{q:"Which Indian Navy task force did India command for the first time under the Combined Maritime Forces?",o:["CTF 150","CTF 151","CTF 154","CTF 156"],a:2,s:"The Indian Navy commanded Combined Task Force 154 for the first time."},
+
+{q:"Where is the headquarters of the Combined Maritime Forces located?",o:["Doha","Manama","Muscat","Dubai"],a:1,s:"The Combined Maritime Forces is headquartered in Manama, Bahrain."},
+
+{q:"Which satellite was included in the ₹4,106 crore defence contracts signed in October 2026 for the Indian Air Force?",o:["GSAT-7C","NVS-03","RISAT-2B","EOS-06"],a:0,s:"The contract included the GSAT-7C satellite for the Indian Air Force."},
+
+{q:"Which company received the contract for the Varunastra torpedoes in October 2026?",o:["HAL","Bharat Dynamics Limited","BEL","Mazagon Dock"],a:1,s:"Bharat Dynamics Limited received the Varunastra torpedo contract."},
+
+{q:"Which British naval vessel participated with INS Trishul in exercise KONKAN-26?",o:["HMS Queen Elizabeth","HMS Sutherland","HMS Defender","HMS Duncan"],a:1,s:"HMS Sutherland participated in KONKAN-26 with INS Trishul."},
+
+{q:"Where did exercise KONKAN-26 conclude?",o:["Bay of Bengal","Arabian Sea","Off Plymouth, United Kingdom","South China Sea"],a:2,s:"The India-UK naval exercise concluded off Plymouth, United Kingdom."},
+
+{q:"Which organisation completed the Crew Module-Service Module separation tests for Gaganyaan in October 2026?",o:["DRDO","ISRO","HAL","BHEL"],a:1,s:"ISRO completed the separation tests at the Vikram Sarabhai Space Centre."},
+
+{q:"What is the name of the humanoid robot planned for the uncrewed Gaganyaan G1 mission?",o:["Vyommitra","Astra","Daksha","Pragyan"],a:0,s:"Vyommitra is the humanoid robot planned for the uncrewed Gaganyaan mission."},
+
+{q:"Which Indian Navy ship became the first major warship built by a private shipyard?",o:["INS Samarthak","INS Vikrant","INS Chennai","INS Nilgiri"],a:0,s:"INS Samarthak became the Navy's first Multi-Purpose Vessel and first major warship from a private yard, L&T."},
+
+{q:"Which private company built INS Samarthak?",o:["Tata Advanced Systems","Larsen & Toubro","Reliance Naval","Adani Defence"],a:1,s:"INS Samarthak was built by Larsen & Toubro."},
+
+{q:"Where was INS Samarthak commissioned in October 2026?",o:["Mumbai","Karwar","Kochi","Visakhapatnam"],a:1,s:"INS Samarthak was commissioned at Karwar."},
+
+{q:"Which two Indian Army formations conducted Exercise Akhand Prahar-II?",o:["Black Mace Brigade and Battle Axe Division","Golden Arrow Division and White Tiger Division","Rising Star Corps and Panther Division","Sudarshan Chakra Corps and Trishul Division"],a:0,s:"The Black Mace Brigade and Battle Axe Division conducted the exercise in the Jaisalmer desert."},
+
+{q:"Exercise AUSTRAHIND 2026 was conducted between India and which country?",o:["Japan","Australia","France","United Kingdom"],a:1,s:"AUSTRAHIND is a joint military exercise between India and Australia."},
+
+{q:"Where was Exercise AUSTRAHIND 2026 held?",o:["Jodhpur","Thiruvananthapuram","Pune","Shillong"],a:1,s:"The fifth edition began at Thiruvananthapuram, Kerala."},
+
+{q:"Which country participated as an observer for the first time in Exercise AUSTRAHIND 2026?",o:["New Zealand","Fiji","Singapore","Indonesia"],a:0,s:"New Zealand participated as an observer for the first time."},
+
+{q:"IBSAMAR is a maritime exercise involving India, Brazil and which other country?",o:["Argentina","South Africa","Australia","Indonesia"],a:1,s:"IBSAMAR is a trilateral maritime exercise among India, Brazil and South Africa."},
+
+{q:"Where was IBSAMAR IX held in October 2026?",o:["Visakhapatnam","Simon’s Town","Mumbai","Rio de Janeiro"],a:1,s:"IBSAMAR IX concluded at Simon's Town, South Africa."},
+
+{q:"Which space agency launched the MMX probe to collect samples from Phobos, the moon of Mars?",o:["NASA","JAXA","ESA","ISRO"],a:1,s:"Japan Aerospace Exploration Agency (JAXA) launched the Martian Moons eXploration probe."},
+
+{q:"The MMX probe was launched using which rocket?",o:["H3","Falcon 9","Ariane 6","PSLV"],a:0,s:"JAXA launched MMX on an H3 rocket from Tanegashima."},
+
+{q:"What is the name of the rover carried by Japan's MMX mission?",o:["Perseverance","IDEFIX","Zhurong","Lunokhod"],a:1,s:"The MMX mission carries the French-German rover IDEFIX."},
+
+{q:"Exercise INDRA 2026 was conducted between India and which country?",o:["Russia","France","Japan","Vietnam"],a:0,s:"INDRA is a joint military exercise between India and Russia."},
+
+{q:"Where was the naval phase of Exercise INDRA 2026 held?",o:["Arabian Sea","Sea of Japan","Mediterranean Sea","South China Sea"],a:1,s:"The naval phase took place at Vladivostok and in the Sea of Japan."},
+
+{q:"Who released India's Land Warfare Doctrine at the Army Commanders' Conference in October 2026?",o:["Amit Shah","Rajnath Singh","Narendra Modi","General Upendra Dwivedi"],a:1,s:"Defence Minister Rajnath Singh released the Land Warfare Doctrine."},
+
+{q:"Which DRDO laboratory developed the indigenous Air Independent Propulsion module that entered Setting to Work Phase-2?",o:["NMRL","ADRDE","DRDL","ARDE"],a:0,s:"The Naval Materials Research Laboratory developed the Air Independent Propulsion module."},
+
+{q:"The Air Independent Propulsion module is intended for which type of naval platform?",o:["Aircraft carriers","Kalvari-class submarines","Destroyers","Patrol aircraft"],a:1,s:"The AIP module is intended for fitment on Kalvari-class submarines."},
+
+{q:"By which year does ISRO plan to have four launch pads in India?",o:["2027","2028","2029","2030"],a:2,s:"ISRO Chairman V. Narayanan stated that India would have four launch pads by 2029."},
+
+{q:"Where is the proposed 2,000-acre SSLV launch complex being developed?",o:["Sriharikota","Kulasekarapattinam","Thumba","Mahendragiri"],a:1,s:"The SSLV launch complex is planned at Kulasekarapattinam in Tamil Nadu."},
+
+{q:"Which ship hosted the first landing of a Rafale Marine jet in October 2026?",o:["INS Vikrant","INS Vikramaditya","INS Jalashwa","INS Chennai"],a:0,s:"A Rafale Marine jet made its first landing on INS Vikrant."},
+
+{q:"How many Rafale Marine aircraft did India order from France in April 2025?",o:["18","22","26","36"],a:2,s:"India ordered 26 Rafale Marine jets from France."},
+
+{q:"Which shipyards launched the Navy's NGOPVs named Shreyas and Srishti in October 2026?",o:["GRSE and Goa Shipyard","Cochin Shipyard and MDL","Hindustan Shipyard and GRSE","MDL and Goa Shipyard"],a:0,s:"Shreyas was launched at GRSE Kolkata and Srishti at Goa Shipyard."},
+
+{q:"Where was India's first BIMSTEC Maritime Security Exercise hosted in October 2026?",o:["Kochi","Sri Vijaya Puram","Paradip","Chennai"],a:1,s:"The exercise was hosted at Sri Vijaya Puram in the Andaman and Nicobar Islands."},
+
+{q:"Which satellite was launched by GSLV-F18 on 30 October 2026?",o:["NVS-03","GSAT-7C","EOS-09","Aditya-L2"],a:0,s:"GSLV-F18 launched the NVS-03 navigation satellite."},
+
+{q:"The NVS-03 satellite is part of which Indian navigation system?",o:["GAGAN","NavIC","IRNSS only","RISAT"],a:1,s:"NVS-03 is part of India's Navigation with Indian Constellation (NavIC) system."},
+
+{q:"From which launch centre was NVS-03 launched?",o:["Thumba","Satish Dhawan Space Centre, Sriharikota","Kulasekarapattinam","Chandipur"],a:1,s:"The satellite was launched from Sriharikota."},
+
+{q:"Which organisation released India's first Red List of Ecosystems assessment in October 2026?",o:["Kerala State Biodiversity Board","Zoological Survey of India","Botanical Survey of India","Forest Survey of India"],a:0,s:"The Kerala State Biodiversity Board launched India's first Red List of Ecosystems assessment."},
+
+{q:"Which ecosystem was rated Critically Endangered in India's first Red List of Ecosystems assessment?",o:["Mangroves","Riparian evergreen forests","Coral reefs","Alpine grasslands"],a:1,s:"Riparian evergreen forests were rated Critically Endangered."},
+
+{q:"Which two sites became India's 102nd and 103rd Ramsar sites in October 2026?",o:["Sauj Jheel and Sukhna Lake","Chilika and Wular","Loktak and Deepor Beel","Sambhar and Keoladeo"],a:0,s:"Sauj Jheel in Uttar Pradesh and Sukhna Lake in Chandigarh became the 102nd and 103rd Ramsar sites."},
+
+{q:"Sauj Jheel, which became a Ramsar site in October 2026, is located in which state?",o:["Haryana","Uttar Pradesh","Rajasthan","Punjab"],a:1,s:"Sauj Jheel is located in Mainpuri district of Uttar Pradesh."},
+
+{q:"Sukhna Lake is located in which Union Territory?",o:["Delhi","Jammu and Kashmir","Chandigarh","Ladakh"],a:2,s:"Sukhna Lake is located in Chandigarh."},
+
+{q:"Which country hosted the 17th Conference of Parties to the Convention on Biological Diversity in October 2026?",o:["Armenia","Brazil","India","Kenya"],a:0,s:"CBD COP17 was held in Yerevan, Armenia."},
+
+{q:"Which country was selected to host CBD COP18 in 2028?",o:["India","Ecuador","Japan","South Africa"],a:1,s:"Ecuador was selected to host COP18 in 2028."},
+
+{q:"How many bird species were included in India's national Red List assessment initiated in October 2026?",o:["711","911","1,011","1,211"],a:3,s:"India began a national Red List assessment covering 1,211 bird species."},
+
+{q:"Which organisation is leading India's national Red List assessment of bird species?",o:["Zoological Survey of India","NHAI","RBI","ISRO"],a:0,s:"The assessment is being led by the Zoological Survey of India and partner organisations."},
+
+{q:"Which wildlife sanctuary in Gujarat was reported as suitable for Asiatic lions in October 2026?",o:["Gir Wildlife Sanctuary","Barda Wildlife Sanctuary","Blackbuck National Park","Wild Ass Sanctuary"],a:1,s:"A study reported Barda Wildlife Sanctuary as suitable for Asiatic lions."},
+
+{q:"Which state launched India's first high-altitude Snow Leopard Wildlife Safari?",o:["Himachal Pradesh","Sikkim","Ladakh","Uttarakhand"],a:2,s:"India's first high-altitude Snow Leopard Wildlife Safari was launched in Ladakh."},
+
+{q:"How many snow leopards were estimated to be present in India according to the October 2026 update?",o:["418","518","618","718"],a:3,s:"India's estimated snow leopard population was 718, including 477 in Ladakh."},
+
+{q:"Which Union Territory was declared India's first fully organic Union Territory in October 2026?",o:["Lakshadweep","Ladakh","Puducherry","Chandigarh"],a:1,s:"Ladakh was declared India's first fully organic Union Territory."},
+
+{q:"Which organisation opened its new headquarters at Lodhi Estate, New Delhi, in October 2026?",o:["International Big Cat Alliance","WWF India","UNEP","National Tiger Conservation Authority"],a:0,s:"The International Big Cat Alliance opened its new headquarters in New Delhi."},
+
+{q:"How many big cat species are covered by the International Big Cat Alliance?",o:["Five","Six","Seven","Eight"],a:2,s:"The International Big Cat Alliance covers seven big cat species."},
+
+{q:"Which agreement did India join as a full Contracting Party in October 2026?",o:["Southern Indian Ocean Fisheries Agreement","Paris Agreement","Ramsar Convention","Basel Convention"],a:0,s:"India approved accession to the Southern Indian Ocean Fisheries Agreement (SIOFA)."}, 
+
+{q:"Which country received the first country-specific funding approved by the UN Loss and Damage Fund?",o:["Bangladesh","Nepal","Maldives","Sri Lanka"],a:1,s:"The fund approved USD 20 million for flood-hit Nepal."},
+
+{q:"How much funding did the UN Loss and Damage Fund approve for Nepal in October 2026?",o:["USD 10 million","USD 15 million","USD 20 million","USD 50 million"],a:2,s:"The fund approved USD 20 million for Nepal."},
+
+{q:"Which two satellite-tagged Amur falcons returned to Manipur's Tamenglong in October 2026?",o:["Apapang and Alang","Vyom and Neera","Tara and Mira","Asha and Nira"],a:0,s:"The satellite-tagged Amur falcons Apapang and Alang returned to Tamenglong."},
+
+{q:"Which institute opened AATAL, an air pollution source-analysis laboratory, in October 2026?",o:["IIT Delhi","IITM's Delhi branch","IISc Bengaluru","IIT Bombay"],a:1,s:"AATAL was opened at the Delhi branch of the Indian Institute of Tropical Meteorology."},
+
+{q:"AATAL was established under which mission?",o:["Mission Mausam","National Clean Air Programme","Green India Mission","National Solar Mission"],a:0,s:"The air pollution source-analysis laboratory was established under Mission Mausam."},
+
+{q:"Which plant species was newly documented in the grasslands of Manas National Park in October 2026?",o:["Osbeckia assamensis","Rafflesia arnoldii","Nepenthes khasiana","Butea monosperma"],a:0,s:"The newly documented flowering plant was named Osbeckia assamensis."},
+
+{q:"Osbeckia assamensis belongs to which plant family?",o:["Fabaceae","Melastomataceae","Orchidaceae","Poaceae"],a:1,s:"Osbeckia assamensis belongs to the Melastomataceae family."},
+
+{q:"Which country hosted the 2026 China Open tennis tournament won by Novak Djokovic?",o:["Japan","China","South Korea","Australia"],a:1,s:"The China Open was held in Beijing, China."},
+
+{q:"How many China Open titles did Novak Djokovic win after his October 2026 victory?",o:["Five","Six","Seven","Eight"],a:2,s:"Djokovic won a record seventh China Open title."},
+
+{q:"How many tour-level titles did Novak Djokovic have after winning the 2026 China Open?",o:["92","97","102","112"],a:2,s:"The victory was his 102nd tour-level title."},
+
+{q:"Which footballer retired from international football after Argentina defeated Benin 3-0 in October 2026?",o:["Cristiano Ronaldo","Lionel Messi","Neymar","Luis Suárez"],a:1,s:"Lionel Messi retired from international football after the match."},
+
+{q:"How many international goals had Lionel Messi scored at the time of his retirement in October 2026?",o:["106","116","126","136"],a:2,s:"Messi finished his international career with 126 goals."},
+
+{q:"Which Spanish tennis player retained the Japan Open title in October 2026?",o:["Rafael Nadal","Carlos Alcaraz","Roberto Bautista Agut","Alejandro Davidovich Fokina"],a:1,s:"Carlos Alcaraz retained the Japan Open title in Tokyo."},
+
+{q:"Which Czech player did Carlos Alcaraz defeat in the 2026 Japan Open final?",o:["Tomas Machac","Jiri Lehecka","Jakub Mensik","Jiri Vesely"],a:1,s:"Alcaraz defeated Jiri Lehecka in the final."},
+
+{q:"Which Indian traditional sport was showcased at the BRICS Traditional and Indigenous Sports Demonstration Games in Ahmedabad?",o:["Mallakhamb","Polo","Kho-Kho only","Thang-Ta only"],a:0,s:"India showcased Mallakhamb, Yogasana and Kalaripayattu."},
+
+{q:"Who won the ICC Men's Player of the Month award for September 2026?",o:["Virat Kohli","Shubman Gill","Rohit Sharma","Rishabh Pant"],a:1,s:"Shubman Gill won the ICC Men's Player of the Month award for September 2026."},
+
+{q:"Who won the ICC Women's Player of the Month award for September 2026?",o:["Smriti Mandhana","Shafali Verma","Harmanpreet Kaur","Jemimah Rodrigues"],a:1,s:"Shafali Verma received the ICC Women's Player of the Month award."},
+
+{q:"Who became the first Indian wrestler to win a Greco-Roman silver medal at the U23 World Wrestling Championships?",o:["Aman Sehrawat","Vishvajit More","Sujeet Kalkal","Deepak Punia"],a:1,s:"Vishvajit More won India's first Greco-Roman silver at the U23 World Wrestling Championships."},
+
+{q:"In which weight category did Vishvajit More win silver at the U23 World Wrestling Championships?",o:["50 kg","55 kg","60 kg","65 kg"],a:1,s:"He won silver in the 55 kg category."},
+
+{q:"Which country hosted the 2026 U23 World Wrestling Championships?",o:["USA","India","Kazakhstan","Turkey"],a:0,s:"The championships were held in Las Vegas, USA."},
+
+{q:"Which Indian athlete announced a target to return to competition in 2027 after an ankle ligament injury?",o:["Neeraj Chopra","Avinash Sable","Tajinderpal Singh Toor","Murali Sreeshankar"],a:0,s:"Neeraj Chopra said he was recovering and targeting a 2027 return."},
+
+{q:"What was the final result of the India-West Indies five-match T20I series in October 2026?",o:["India won 5-0","West Indies won 3-2","Drawn 2-2","India won 3-1"],a:2,s:"The series ended 2-2 after the fifth match was washed out by rain."},
+
+{q:"Who won India's first gold medal at the 2026 Asian Para Games?",o:["Sheetal Devi","Mona Agarwal","Deepthi Jeevanji","Avani Lekhara"],a:1,s:"Mona Agarwal won India's first gold medal at the 2026 Asian Para Games."},
+
+{q:"Which Indian archer won two gold medals at the 2026 Asian Para Games?",o:["Mona Agarwal","Sheetal Devi","Harvinder Singh","Rakesh Kumar"],a:1,s:"Sheetal Devi won two archery gold medals."},
+
+{q:"Which Indian athlete set a 400-metre T20 Games record at the 2026 Asian Para Games?",o:["Deepthi Jeevanji","Mona Agarwal","Sheetal Devi","Simran Sharma"],a:0,s:"Deepthi Jeevanji set a Games record in the 400m T20 event."},
+
+{q:"Which state won the Senior Men's National Hockey Championship in October 2026?",o:["Punjab","Haryana","Uttar Pradesh","Madhya Pradesh"],a:1,s:"Haryana defeated Madhya Pradesh 2-1 to win the championship."},
+
+{q:"Which state finished third in the Senior Men's National Hockey Championship 2026?",o:["Punjab","Uttar Pradesh","Haryana","Odisha"],a:1,s:"Uttar Pradesh won the bronze medal."},
+
+{q:"Who won the 2026 World Billiards Championship?",o:["Geet Sethi","Pankaj Advani","Sourav Kothari","Robert Hall"],a:1,s:"Pankaj Advani won the 2026 World Billiards Championship."},
+
+{q:"How many world titles did Pankaj Advani have after winning the 2026 World Billiards Championship?",o:["19","21","25","29"],a:3,s:"The title was his 29th world title and 21st in billiards."},
+
+{q:"Which country will host the first FIFA Women's Club World Cup in 2028?",o:["England","USA","Spain","Brazil"],a:1,s:"The United States will host the first FIFA Women's Club World Cup in January 2028."},
+
+{q:"How many clubs are expected to participate in the first FIFA Women's Club World Cup?",o:["12","16","19","24"],a:2,s:"The inaugural tournament is planned with 19 clubs."},
+
+{q:"Who scored the fastest ODI double century in October 2026?",o:["Virat Kohli","Harry Brook","Rohit Sharma","Shubman Gill"],a:1,s:"England's Harry Brook scored the fastest ODI double century against Sri Lanka."},
+
+{q:"In how many balls did Harry Brook score his ODI double century?",o:["104","110","114","120"],a:2,s:"Brook reached 200 runs in 114 balls."},
+
+{q:"Which Indian pair won mixed doubles bronze at the 2026 Asian Table Tennis Championships?",o:["Manika Batra and Sathiyan","Harmeet Desai and Yashaswini Ghorpade","Sharath Kamal and Manika Batra","Sathiyan and Sreeja Akula"],a:1,s:"Harmeet Desai and Yashaswini Ghorpade won mixed doubles bronze."},
+
+{q:"Where were the 2026 Asian Table Tennis Championships held?",o:["Tashkent","New Delhi","Tokyo","Bangkok"],a:0,s:"The championships were held in Tashkent, Uzbekistan."},
+
+{q:"How many medals did India win at the 5th Asian Para Games in October 2026?",o:["84","94","104","114"],a:3,s:"India finished fourth with a record 114 medals."},
+
+{q:"How many gold medals did India win at the 5th Asian Para Games 2026?",o:["20","25","30","35"],a:2,s:"India won 30 gold medals, along with 35 silver and 49 bronze."},
+
+{q:"Which Indian city was selected to host the 2029 Senior World Weightlifting Championships?",o:["New Delhi","Ahmedabad","Mumbai","Bengaluru"],a:1,s:"Ahmedabad was selected to host the 2029 Senior World Weightlifting Championships."},
+
+{q:"Which country will host the 2030 Senior World Weightlifting Championships?",o:["India","Russia","China","Japan"],a:1,s:"Moscow, Russia was selected to host the 2030 edition."},
+
+{q:"Who was the runner-up at the 2026 French Open Super 750 badminton tournament?",o:["P.V. Sindhu","An Se Young","Tai Tzu Ying","Akane Yamaguchi"],a:0,s:"P.V. Sindhu finished runner-up after losing to An Se Young."},
+
+{q:"Who won the 2026 French Open Super 750 women's singles title?",o:["P.V. Sindhu","An Se Young","Carolina Marin","Chen Yufei"],a:1,s:"South Korea's An Se Young won the women's singles title."},
+
+{q:"Who partnered with Yuki Bhambri to win the 2026 Almaty Open doubles title?",o:["Rohan Bopanna","Ryan Seggerman","Saketh Myneni","Divij Sharan"],a:1,s:"Yuki Bhambri and Ryan Seggerman won the doubles title."},
+
+{q:"The Almaty Open is part of which tennis tour category?",o:["ATP 1000","ATP 500","ATP 250","Grand Slam"],a:2,s:"The Almaty Open is an ATP 250 event."},
+
+{q:"Which Indian sports representatives were nominated to the Ahmedabad 2030 Commonwealth Games Organising Company board?",o:["Saina Nehwal and Rahul Dravid","P.V. Sindhu and Virat Kohli","Neeraj Chopra and Abhinav Bindra","Mary Kom and Sunil Chhetri"],a:0,s:"Saina Nehwal and Rahul Dravid were nominated as sports representatives."},
+
+{q:"Which country hosted the 4th Summer Youth Olympic Games that opened in October 2026?",o:["Senegal","Kenya","Morocco","South Africa"],a:0,s:"The games opened in Dakar, Senegal, the first Olympic event held in Africa."},
+
+{q:"How many sports were included in the 4th Summer Youth Olympic Games?",o:["15","20","25","30"],a:2,s:"The event featured 25 sports and 153 events."},
+
+{q:"Which Indian archer received the first Jaspal Rana Award announced by the Indian Olympic Association?",o:["Deepika Kumari","Kumkum Mohod","Sheetal Devi","Ankita Bhakat"],a:1,s:"Archer Kumkum Mohod was named the first recipient of the Jaspal Rana Award."},
+
+{q:"Who received the first Raja Randhir Singh Award announced by the Indian Olympic Association?",o:["Bajrang Punia","Sujeet Kalkal","Aman Sehrawat","Ravi Dahiya"],a:1,s:"Wrestler Sujeet Kalkal was named the first recipient of the Raja Randhir Singh Award."},
+
+{q:"How many young performing artists received the Ustad Bismillah Khan Yuva Puraskar for 2024 and 2025?",o:["56","76","96","106"],a:3,s:"The Sangeet Natak Akademi conferred the awards on 106 young performing artists."},
+
+{q:"Which Akademi presented the Lalit Kala Akademi awards for the 65th National Exhibition of Art in October 2026?",o:["Sangeet Natak Akademi","Lalit Kala Akademi","Sahitya Akademi","National School of Drama"],a:1,s:"President Droupadi Murmu presented the Lalit Kala Akademi awards."},
+
+{q:"Who received the 2026 Sakharov Prize for Freedom of Thought?",o:["Navi Pillay","International Criminal Court","Maria Ressa","Narges Mohammadi"],a:1,s:"The European Parliament awarded the 2026 Sakharov Prize to the International Criminal Court."},
+
+{q:"Which Assamese personality was the first recipient of the Bharat Ratna Dr. Bhupen Hazarika National Award?",o:["Zubeen Garg","Usha Mangeshkar","Papon","Bhupen Hazarika"],a:1,s:"Usha Mangeshkar was named the first recipient of the award instituted by Assam."},
+
+{q:"How much prize money is attached to the Bharat Ratna Dr. Bhupen Hazarika National Award?",o:["₹5 lakh","₹10 lakh","₹15 lakh","₹25 lakh"],a:1,s:"The award carries a cash prize of ₹10 lakh and is conferred every three years."},
+
+{q:"Which footballer received the 2026 Princess of Asturias Award for Sports?",o:["Cristiano Ronaldo","Lionel Messi","Kylian Mbappé","Harry Kane"],a:1,s:"Lionel Messi received the 2026 Princess of Asturias Award for Sports."},
+
+{q:"Where was the 2026 Princess of Asturias Award ceremony held?",o:["Madrid","Barcelona","Oviedo","Seville"],a:2,s:"The award was presented at Oviedo, Spain."},
+
+{q:"Which country hosted the 61st meeting of the International Committee of Legal Metrology in October 2026?",o:["France","India","Germany","Japan"],a:1,s:"India hosted the 61st CIML meeting in New Delhi for the first time."},
+
+{q:"The International Committee of Legal Metrology is associated with which organisation?",o:["OIML","WTO","WHO","UNESCO"],a:0,s:"CIML is associated with the International Organisation of Legal Metrology (OIML)."},
+
+{q:"Which city hosted the 5th Kautilya Economic Conclave in October 2026?",o:["Mumbai","New Delhi","Bengaluru","Hyderabad"],a:1,s:"The 5th Kautilya Economic Conclave was held in New Delhi."},
+
+{q:"What was the theme of the 5th Kautilya Economic Conclave?",o:["Growth for All","Resilience in an Age of Flux","India at 100","Future of Global Trade"],a:1,s:"The theme was 'Resilience in an Age of Flux'."},
+
+{q:"Which institution organised the Kautilya Economic Conclave with the Finance Ministry?",o:["Institute of Economic Growth","NITI Aayog","RBI","IIM Ahmedabad"],a:0,s:"The Institute of Economic Growth organised the conclave with the Finance Ministry."},
+
+{q:"What was the title of the WWF-ZSL Living Planet Report 2026?",o:["The Science of Hope","The Point of Return","Our Living Planet","Nature at Risk"],a:0,s:"The 2026 Living Planet Report was titled 'The Science of Hope'."},
+
+{q:"According to the Living Planet Report 2026, what was the average decline in monitored wildlife populations from 1970 to 2022?",o:["43%","53%","63%","73%"],a:3,s:"The report found an average 73% decline in monitored wildlife populations."},
+
+{q:"Which region experienced the highest wildlife population decline in the Living Planet Report 2026?",o:["Europe","Latin America","North America","Oceania"],a:1,s:"Latin America and the Caribbean experienced the greatest decline, at 95%."},
+
+{q:"Which organisation released the Strategy for Environmental Economic Accounts in India 2026-2030?",o:["MoSPI","RBI","NITI Aayog","Ministry of Finance"],a:0,s:"MoSPI released the strategy following the UN System of Environmental-Economic Accounting."},
+
+{q:"Which organisation released the Microsoft Digital Defense Report 2026?",o:["Microsoft","Google","IBM","Cisco"],a:0,s:"Microsoft released the Digital Defense Report 2026."},
+
+{q:"What was India's global rank for customer hacking impacts in the Microsoft Digital Defense Report 2026?",o:["3rd","5th","7th","10th"],a:2,s:"India ranked seventh globally for customer hacking impacts."},
+
+{q:"According to the Microsoft Digital Defense Report 2026, what percentage of intrusions were caused by phishing?",o:["13%","18%","23%","33%"],a:2,s:"Phishing accounted for 23% of intrusions."},
+
+{q:"Which international organisation released the Global Trade Outlook update in October 2026?",o:["WTO","IMF","UNCTAD","World Bank"],a:0,s:"The World Trade Organization released the Global Trade Outlook update."},
+
+{q:"What was the WTO's revised forecast for global merchandise trade growth in 2026?",o:["1.9%","2.5%","3.9%","5.1%"],a:2,s:"The WTO raised its forecast for global merchandise trade growth to 3.9%."},
+
+{q:"What was the title of UNCTAD's Trade and Development Report 2026?",o:["The Geoeconomics of Development","The Future of Trade","Trade for All","Global Growth Outlook"],a:0,s:"The report was titled 'The Geoeconomics of Development'."},
+
+{q:"According to UNCTAD's Trade and Development Report 2026, what was the projected growth of the world economy in 2026?",o:["1.6%","2.0%","2.6%","3.6%"],a:2,s:"UNCTAD projected world growth at 2.6% in 2026."},
+
+{q:"Which two organisations jointly released the Global Multidimensional Poverty Index update in October 2026?",o:["UNDP and OPHI","IMF and World Bank","UNICEF and WHO","UNESCO and ILO"],a:0,s:"The Global MPI update was released by UNDP and the Oxford Poverty and Human Development Initiative."},
+
+{q:"How many people were estimated to be living in multidimensional poverty in the 2026 Global MPI update?",o:["800 million","1 billion","1.2 billion","1.5 billion"],a:2,s:"The report estimated that 1.2 billion people were multidimensionally poor."},
+
+{q:"Which country topped the Quality of Care Perception Index 2026?",o:["Singapore","Malaysia","India","Japan"],a:1,s:"Malaysia ranked first, followed by Singapore; India ranked third."},
+
+{q:"What was India's rank in the Global Pension Index 2026?",o:["43rd","48th","53rd","55th"],a:2,s:"India ranked 53rd among 55 pension systems."},
+
+{q:"Which country topped the Global Pension Index 2026?",o:["Denmark","Netherlands","Switzerland","Australia"],a:1,s:"The Netherlands ranked first in the 2026 Global Pension Index."},
+
+{q:"What grade did India receive in the Global Pension Index 2026?",o:["A","B","C","D"],a:3,s:"India received grade D with a score of 46.8."},
+
+{q:"Which report projected that India's extreme poverty declined to 2.6% in 2023?",o:["World Bank Poverty and Equity Brief","Global Hunger Index","Human Development Report","World Development Report"],a:0,s:"The World Bank's Poverty and Equity Brief reported a decline in extreme poverty to 2.6% in 2023."},
+
+{q:"According to the World Bank Poverty and Equity Brief 2026, India's extreme poverty rate in 2011 was:",o:["17.1%","22.1%","27.1%","32.1%"],a:2,s:"The report stated that India's extreme poverty rate declined from 27.1% in 2011 to 2.6% in 2023."},
+
+{q:"Which report found that India was among the countries with high heatwave exposure among infants and older adults?",o:["Lancet Countdown 2026","Living Planet Report","Global Hunger Index","WEO"],a:0,s:"The 10th Lancet Countdown report highlighted India's high heatwave exposure among vulnerable age groups."},
+
+{q:"Which university led the 10th Lancet Countdown report in 2026?",o:["Oxford University","University College London","Harvard University","Cambridge University"],a:1,s:"The report was led by University College London."},
+
+{q:"Which country hosted the 7th AgriVoltaics World Conference in October 2026?",o:["Germany","India","Japan","Brazil"],a:1,s:"India hosted the conference at Bharat Mandapam, New Delhi."},
+
+{q:"The 7th AgriVoltaics World Conference 2026 was the first edition held in which region?",o:["Europe","Global South","North America","Middle East"],a:1,s:"The 2026 edition was the first to be hosted in the Global South."},
+
+{q:"What was India's installed non-fossil fuel power capacity reported at the 7th AgriVoltaics World Conference?",o:["208.03 GW","258.03 GW","308.03 GW","358.03 GW"],a:2,s:"India's non-fossil power capacity stood at 308.03 GW."},
+
+{q:"Which Indian state reintroduced wild buffaloes into Kanha Tiger Reserve in October 2026?",o:["Madhya Pradesh","Assam","Chhattisgarh","Odisha"],a:0,s:"Madhya Pradesh reintroduced eight wild buffaloes from Kaziranga into Kanha Tiger Reserve."},
+
+{q:"From which national park were eight wild buffaloes brought to Kanha Tiger Reserve?",o:["Kaziranga National Park","Manas National Park","Dudhwa National Park","Jim Corbett National Park"],a:0,s:"The wild buffaloes were brought from Kaziranga National Park in Assam."},
+
+{q:"Which tiger reserve became Madhya Pradesh's third cheetah habitat in October 2026?",o:["Kanha Tiger Reserve","Veerangana Durgavati Tiger Reserve","Bandhavgarh Tiger Reserve","Pench Tiger Reserve"],a:1,s:"Cheetahs Vyom and Neera were released in Veerangana Durgavati Tiger Reserve."},
+
+{q:"Which two cheetahs were released in Veerangana Durgavati Tiger Reserve?",o:["Vyom and Neera","Asha and Jwala","KJP21 and Mukhi","Tara and Suraj"],a:0,s:"Vyom and Neera were released in the reserve in Madhya Pradesh."},
+
+{q:"Which state is home to Barda Wildlife Sanctuary?",o:["Rajasthan","Gujarat","Maharashtra","Madhya Pradesh"],a:1,s:"Barda Wildlife Sanctuary is located in Gujarat."},
+
+{q:"Which wildlife species was reported to have returned to Barda Wildlife Sanctuary after about 144 years?",o:["Asiatic lion","Bengal tiger","Snow leopard","Indian rhinoceros"],a:0,s:"Asiatic lions returned to Barda after about 144 years."},
+
+{q:"Which organisation released the 'The Point of Return' report in October 2026?",o:["UNEP","WMO","UNESCO","IPCC"],a:0,s:"The United Nations Environment Programme released the Emissions Gap Report 2026 titled 'The Point of Return'."},
+
+{q:"Which international report in October 2026 was based on 127 new Nationally Determined Contributions?",o:["UNFCCC NDC Synthesis Report","WMO Greenhouse Gas Bulletin","Global Carbon Budget","IPCC Assessment Report"],a:0,s:"The UNFCCC 2026 NDC Synthesis Report was based on 127 new NDCs."},
+
+{q:"According to the UNFCCC 2026 NDC Synthesis Report, current pledges would reduce global emissions by how much below 2019 levels by 2035?",o:["3%","6%","10%","15%"],a:1,s:"Current pledges were estimated to cut global emissions only 6% below 2019 levels by 2035."},
+
+{q:"Which report warned that the current El Niño could be unprecedented in October 2026?",o:["WMO outlook","UNEP Emissions Gap Report","World Bank Development Report","FAO Food Outlook"],a:0,s:"The World Meteorological Organization warned of a potentially unprecedented El Niño."},
+
+{q:"According to the WMO outlook, Pacific sea surface temperatures could rise up to how much above average by November-January?",o:["1.8°C","2.8°C","3.8°C","4.8°C"],a:2,s:"The WMO outlook warned of temperatures up to 3.8°C above average."},
+
+{q:"Which country will host COP18 of the Convention on Biological Diversity in 2028?",o:["Ecuador","Armenia","India","Brazil"],a:0,s:"Ecuador was selected to host CBD COP18 in 2028."},
+
+{q:"Which city hosted the 12th BRICS Parliamentary Forum in October 2026?",o:["Mumbai","New Delhi","Ahmedabad","Hyderabad"],a:1,s:"The 12th BRICS Parliamentary Forum was held in New Delhi."},
+
+{q:"Which international forum held its first edition in India in October 2026?",o:["Bloomberg New Economy Forum","World Economic Forum","G20 Summit","World Trade Forum"],a:0,s:"The Bloomberg New Economy Forum held its first India edition in New Delhi."},
+
+{q:"In which city was the Bloomberg New Economy Forum held in October 2026?",o:["Mumbai","New Delhi","Bengaluru","Hyderabad"],a:1,s:"The forum was held in New Delhi."},
+
+{q:"Which country hosted the 61st meeting of the International Committee of Legal Metrology for the first time?",o:["India","France","Germany","Japan"],a:0,s:"India hosted the meeting for the first time in New Delhi."},
+
+{q:"Which Indian organisation conducted the 12th National Maritime Search and Rescue Exercise SAREX-2026?",o:["Indian Navy","Indian Coast Guard","Indian Air Force","NDRF"],a:1,s:"The Indian Coast Guard conducted SAREX-2026."},
+
+{q:"How many foreign observers participated in SAREX-2026 off Paradip?",o:["12","22","32","42"],a:2,s:"The exercise had 32 foreign observers."},
+
+{q:"Which shipyard built the Adamya-class fast patrol vessel ICGS Ajit?",o:["Goa Shipyard","Cochin Shipyard","Hindustan Shipyard","GRSE"],a:0,s:"ICGS Ajit was built by Goa Shipyard Limited."},
+
+{q:"Which Indian Navy vessel represented India at IBSAMAR IX?",o:["INS Tarkash","INS Sahyadri","INS Trishul","INS Nilgiri"],a:0,s:"INS Tarkash represented India at IBSAMAR IX."},
+
+{q:"Which Indian ship participated in the India-South Korea naval bilateral exercise in October 2026?",o:["INS Sahyadri","INS Vikrant","INS Chennai","INS Shivalik"],a:0,s:"INS Sahyadri visited Busan for the bilateral naval exercise with South Korea."},
+
+{q:"Which South Korean naval vessel participated with INS Sahyadri in the bilateral exercise?",o:["ROKS Munmu the Great","ROKS Sejong","ROKS Dokdo","ROKS Marado"],a:0,s:"ROKS Munmu the Great participated in the exercise."},
+
+{q:"Which Indian Navy seminar held its fifth edition in October 2026?",o:["Swavlamban","Sagar Manthan","Aatmanirbhar Bharat","Naval Innovation Forum"],a:0,s:"The Navy's fifth Swavlamban innovation and indigenisation seminar was held in New Delhi."},
+
+{q:"Where was the fifth Swavlamban seminar held?",o:["Manekshaw Centre","Bharat Mandapam","Yashobhoomi","Vigyan Bhavan"],a:0,s:"The seminar was held at the Manekshaw Centre in New Delhi."},
+
+{q:"Which event was inaugurated by Prime Minister Narendra Modi at Bharat Mandapam on 27 October 2026?",o:["ESTIC 2026","India Mobile Congress","Kautilya Economic Conclave","BRICS Forum"],a:0,s:"The second Emerging Science, Technology and Innovation Conclave (ESTIC 2026) was inaugurated."},
+
+{q:"What was released at the conclusion of ESTIC 2026?",o:["India STI Outlook 2026","India Innovation Index 2026","National Science Census","Digital India Report"],a:0,s:"India's Science, Technology and Innovation Outlook 2026 was released."},
+
+{q:"Which country hosted the 11th India-Indonesia special forces exercise Garuda Shakti in October 2026?",o:["India","Indonesia","Malaysia","Thailand"],a:1,s:"Garuda Shakti was held at Banyuwangi, Indonesia."},
+
+{q:"Which Indian Army unit participated in Exercise Garuda Shakti 2026?",o:["Parachute Regiment (Special Forces)","Assam Regiment","Gorkha Rifles","Sikh Light Infantry"],a:0,s:"India's Parachute Regiment (Special Forces) participated in the exercise."},
+
+{q:"Which Indian shipyard launched the NGOPV Shreyas in October 2026?",o:["GRSE Kolkata","Goa Shipyard","Cochin Shipyard","Hindustan Shipyard"],a:0,s:"Shreyas was launched at Garden Reach Shipbuilders and Engineers in Kolkata."},
+
+{q:"Which Indian shipyard launched the NGOPV Srishti in October 2026?",o:["GRSE","Goa Shipyard","Mazagon Dock","Hindustan Shipyard"],a:1,s:"Srishti was launched at Goa Shipyard."},
+
+{q:"Which Indian state hosted the 9th Men's Asian Champions Trophy hockey tournament beginning in October 2026?",o:["Odisha","Punjab","Haryana","Jharkhand"],a:1,s:"Punjab hosted the 9th Men's Asian Champions Trophy."},
+
+{q:"Which team was the defending champion at the 9th Men's Asian Champions Trophy 2026?",o:["Pakistan","India","Japan","South Korea"],a:1,s:"India entered the tournament as defending champions."},
+
+{q:"Which country did India defeat 13-0 in the league stage of the 9th Men's Asian Champions Trophy?",o:["China","Bangladesh","Japan","Malaysia"],a:1,s:"India defeated Bangladesh 13-0 in the league stage."},
+
+{q:"Which country did India defeat 5-2 in the league stage of the 9th Men's Asian Champions Trophy?",o:["China","Japan","Malaysia","Pakistan"],a:0,s:"India defeated China 5-2."},
+
+{q:"Which Indian state hosted the 2026 World Weightlifting Championships?",o:["China","Japan","India","South Korea"],a:0,s:"The World Weightlifting Championships began in Ningbo, China."},
+
+{q:"Which Indian weightlifter withdrew from the 53 kg event at the 2026 World Weightlifting Championships due to a back sprain?",o:["Mirabai Chanu","Bindyarani Devi","Sanjita Chanu","Jhilli Dalabehera"],a:0,s:"Mirabai Chanu withdrew from the 53 kg event due to a back sprain."},
+
+{q:"Which Indian player became the first to win a Greco-Roman silver medal at the U23 World Wrestling Championships?",o:["Vishvajit More","Aman Sehrawat","Sujeet Kalkal","Deepak Punia"],a:0,s:"Vishvajit More made history with India's first Greco-Roman silver."},
+
+{q:"Which city hosted the 2026 World Billiards Championship final?",o:["London","New Delhi","Doha","Singapore"],a:0,s:"The championship was held in London."},
+
+{q:"Which country was the opponent of Pankaj Advani in the 2026 World Billiards Championship final?",o:["England","Australia","Thailand","China"],a:0,s:"Pankaj Advani defeated England's Robert Hall in the final."},
+
+{q:"Which Indian city was selected to host the 2029 Senior World Weightlifting Championships?",o:["Ahmedabad","Mumbai","Kolkata","Chennai"],a:0,s:"Ahmedabad will host the 2029 edition."},
+
+{q:"Which country will host the 2030 Senior World Weightlifting Championships?",o:["India","Russia","China","Turkey"],a:1,s:"Russia, through Moscow, will host the 2030 edition."},
+
+{q:"Who was the first Indian to win the Oskar Klein Medal?",o:["Ashoke Sen","C.N.R. Rao","S. Chandrasekhar","Venkatraman Ramakrishnan"],a:0,s:"Ashoke Sen became the first Indian recipient of the Oskar Klein Medal."},
+
+{q:"Which award did Lionel Messi receive in October 2026?",o:["Laureus World Sportsman","Princess of Asturias Award for Sports","Puskas Award","FIFA Fair Play Award"],a:1,s:"Lionel Messi received the Princess of Asturias Award for Sports."},
+
+{q:"Which organisation presented the Sakharov Prize for Freedom of Thought in 2026?",o:["European Parliament","United Nations","European Commission","Nobel Foundation"],a:0,s:"The European Parliament presented the Sakharov Prize."},
+
+{q:"Which organisation received the 2026 Sakharov Prize?",o:["International Criminal Court","International Court of Justice","UNICEF","WHO"],a:0,s:"The International Criminal Court received the 2026 Sakharov Prize."},
+
+{q:"Which Indian physicist received the Oskar Klein Medal in October 2026?",o:["Ashoke Sen","Abhay Ashtekar","Satyendra Nath Bose","Raman Sundrum"],a:0,s:"Ashoke Sen of ICTS Bengaluru received the medal."},
+
+{q:"Which state instituted the Bharat Ratna Dr. Bhupen Hazarika National Award?",o:["Assam","West Bengal","Tripura","Meghalaya"],a:0,s:"The award was instituted by the state of Assam."},
+
+{q:"How frequently will the Bharat Ratna Dr. Bhupen Hazarika National Award be conferred?",o:["Every year","Every two years","Every three years","Every five years"],a:2,s:"The award is to be conferred once every three years."},
+
+{q:"Which city hosted the 2026 Asian Para Games?",o:["Aichi-Nagoya","Jakarta","Hangzhou","Doha"],a:0,s:"The 5th Asian Para Games were held in Aichi-Nagoya, Japan."},
+
+{q:"Which state won the Senior Men's National Hockey Championship after defeating Madhya Pradesh in the final?",o:["Haryana","Punjab","Odisha","Uttar Pradesh"],a:0,s:"Haryana won the title by defeating Madhya Pradesh 2-1."},
+
+{q:"Which country hosted the 2026 Summer Youth Olympic Games?",o:["Senegal","Kenya","Morocco","Egypt"],a:0,s:"Dakar in Senegal hosted the event."},
+
+{q:"Dakar 2026 was historic because it was the first Olympic event hosted on which continent?",o:["Asia","Africa","South America","Oceania"],a:1,s:"The 2026 Summer Youth Olympic Games were the first Olympic event held in Africa."},
+
+{q:"Which Indian pair won the 2026 Almaty Open men's doubles title?",o:["Yuki Bhambri and Ryan Seggerman","Rohan Bopanna and Matthew Ebden","Saketh Myneni and Yuki Bhambri","Divij Sharan and Jeevan Nedunchezhiyan"],a:0,s:"Yuki Bhambri and Ryan Seggerman won the doubles title."},
+
+{q:"How many ATP Tour doubles titles had Yuki Bhambri won after his Almaty Open victory?",o:["Three","Four","Five","Six"],a:2,s:"The Almaty Open victory was Bhambri's fifth ATP Tour title."},
+
+{q:"Which player won the women's singles title at the 2026 French Open Super 750?",o:["An Se Young","P.V. Sindhu","Akane Yamaguchi","Chen Yufei"],a:0,s:"South Korea's An Se Young won the title."},
+
+{q:"Which Indian athlete was recovering from an ankle ligament injury and targeting a 2027 return?",o:["Neeraj Chopra","Avinash Sable","Amit Panghal","Murali Sreeshankar"],a:0,s:"Neeraj Chopra was targeting a return in 2027."},
+
+{q:"Which Indian player won India's first gold at the 2026 Asian Para Games?",o:["Mona Agarwal","Sheetal Devi","Deepthi Jeevanji","Avani Lekhara"],a:0,s:"Mona Agarwal secured India's first gold medal."},
+
+{q:"Which Indian athlete won two archery gold medals at the 2026 Asian Para Games?",o:["Sheetal Devi","Mona Agarwal","Harvinder Singh","Rakesh Kumar"],a:0,s:"Sheetal Devi won two gold medals in archery."},
+
+{q:"Which Indian athlete set a Games record in the women's 400m T20 event at the 2026 Asian Para Games?",o:["Deepthi Jeevanji","Mona Agarwal","Sheetal Devi","Simran Sharma"],a:0,s:"Deepthi Jeevanji set a 400m T20 Games record."},
+
+{q:"Which country hosted the 2026 Asian Table Tennis Championships?",o:["Uzbekistan","India","China","Japan"],a:0,s:"The championships were held in Tashkent, Uzbekistan."},
+
+{q:"Who won the 2026 men's Ballon d'Or?",o:["Harry Kane","Kylian Mbappé","Erling Haaland","Jude Bellingham"],a:0,s:"Harry Kane won the men's Ballon d'Or."},
+
+{q:"Who won the 2026 women's Ballon d'Or for the third time?",o:["Alexia Putellas","Aitana Bonmatí","Sam Kerr","Marta"],a:0,s:"Alexia Putellas won the women's award for a third time."},
+
+{q:"Which country hosted the 2026 WorldSkills Competition in Shanghai?",o:["China","Japan","South Korea","Singapore"],a:0,s:"Shanghai, China hosted the WorldSkills Competition."},
+
+{q:"How many competitors did India send to WorldSkills Shanghai 2026?",o:["50","60","70","80"],a:2,s:"India sent a record contingent of 70 competitors."},
+
+{q:"Which Indian organisation released the 2026 Science, Technology and Innovation Outlook?",o:["Department of Science and Technology","ISRO","DRDO","NITI Aayog"],a:0,s:"India's STI Outlook 2026 was released at the conclusion of ESTIC 2026."},
+
+{q:"Which city hosted the 10th India Mobile Congress 2026?",o:["Yashobhoomi","Bharat Mandapam","Pragati Maidan","Vigyan Bhavan"],a:0,s:"The event was held at Yashobhoomi, New Delhi."},
+
+{q:"Which Indian Navy ship first landed a Rafale Marine jet in October 2026?",o:["INS Vikrant","INS Vikramaditya","INS Kolkata","INS Chennai"],a:0,s:"The Rafale Marine jet made its first landing on INS Vikrant."},
+
+{q:"Which organisation conducted the 33rd India-Singapore naval exercise SIMBEX-2026?",o:["Indian Navy and Republic of Singapore Navy","Indian Navy and Royal Navy","Indian Navy and Japanese Navy","Indian Navy and US Navy"],a:0,s:"SIMBEX is a bilateral naval exercise between India and Singapore."},
+
+{q:"Which Singaporean vessel participated in SIMBEX-2026 with INS Nilgiri and INS Kamorta?",o:["RSS Supreme","RSS Intrepid","RSS Formidable","RSS Valiant"],a:0,s:"RSS Supreme participated in the exercise."},
+
+{q:"Which Indian state hosted the 7th AgriVoltaics World Conference?",o:["New Delhi","Mumbai","Bengaluru","Hyderabad"],a:0,s:"The conference was held at Bharat Mandapam in New Delhi."},
+
+{q:"Which international organisation's headquarters was opened in New Delhi at 55 Lodhi Estate in October 2026?",o:["International Big Cat Alliance","UNEP","WMO","FAO"],a:0,s:"The International Big Cat Alliance opened its headquarters at 55 Lodhi Estate."},
+
+{q:"Which country received USD 20 million from the UN Loss and Damage Fund for flood-related support?",o:["Nepal","Bangladesh","Pakistan","Sri Lanka"],a:0,s:"Nepal received the first country-specific funding from the UN Loss and Damage Fund."},
+
+{q:"Which organisation released the Global Multidimensional Poverty Index 2026 update?",o:["UNDP and OPHI","World Bank and IMF","UNESCO and UNICEF","ILO and WHO"],a:0,s:"The Global MPI update was jointly released by UNDP and OPHI."},
+
+{q:"Which country ranked first in the Economic Freedom of the World 2026 report?",o:["Hong Kong","Switzerland","Singapore","New Zealand"],a:0,s:"Hong Kong ranked first among 165 economies."},
+
+{q:"Which country ranked first in the Global Pension Index 2026?",o:["Netherlands","Denmark","Sweden","Iceland"],a:0,s:"The Netherlands topped the Global Pension Index 2026."},
+
+{q:"Which report gave India a rank of 53rd among 55 pension systems in October 2026?",o:["Global Pension Index","Global Hunger Index","Rule of Law Index","Human Development Index"],a:0,s:"The Marsh CFA Institute Global Pension Index placed India 53rd."},
+
+{q:"Which country topped the WJP Rule of Law Index 2026?",o:["Denmark","Norway","Finland","Sweden"],a:0,s:"Denmark topped the World Justice Project Rule of Law Index."},
+
+{q:"Which country ranked last in the WJP Rule of Law Index 2026?",o:["Venezuela","Afghanistan","Syria","Yemen"],a:0,s:"Venezuela ranked last in the index."},
+
+{q:"Which international organisation released the World Development Report 2026 titled 'The Promise of Artificial Intelligence'?",o:["World Bank","IMF","WTO","UNDP"],a:0,s:"The World Bank released the report."},
+
+{q:"Who launched the World Development Report 2026 in New Delhi?",o:["Ashwini Vaishnaw","Piyush Goyal","Nirmala Sitharaman","S. Jaishankar"],a:0,s:"Union Minister Ashwini Vaishnaw launched the report in New Delhi."},
+
+{q:"Which country ranked third worldwide in the Quality of Care Perception Index 2026?",o:["India","Japan","Australia","Germany"],a:0,s:"India ranked third, after Malaysia and Singapore."},
+
+{q:"Which country ranked first in the Quality of Care Perception Index 2026?",o:["Malaysia","Singapore","India","Japan"],a:0,s:"Malaysia ranked first."},
+
+{q:"Which country was ranked second in the Quality of Care Perception Index 2026?",o:["Singapore","India","Malaysia","Thailand"],a:0,s:"Singapore ranked second."},
+
+{q:"Which organisation released the 2026 Greenhouse Gas Bulletin reporting record atmospheric CO2 levels?",o:["WMO","UNEP","WHO","UNESCO"],a:0,s:"The World Meteorological Organization released the Greenhouse Gas Bulletin."},
+
+{q:"Which Indian state was the first to launch a Red List of Ecosystems assessment?",o:["Kerala","Assam","Odisha","Sikkim"],a:0,s:"The Kerala State Biodiversity Board launched the first assessment."},
+
+{q:"Which state became the first fully organic Union Territory in India in October 2026?",o:["Ladakh","Lakshadweep","Chandigarh","Puducherry"],a:0,s:"Ladakh was declared India's first fully organic Union Territory."},
+
+{q:"Which species was newly documented in Manas National Park, Assam?",o:["Osbeckia assamensis","Nepenthes khasiana","Rhododendron arboreum","Bambusa tulda"],a:0,s:"Osbeckia assamensis was documented in the grasslands of Manas National Park."},
+
+{q:"Which country will host the first FIFA Women's Club World Cup in January 2028?",o:["USA","France","Spain","Germany"],a:0,s:"The USA will host the first edition."},
+
+{q:"Which Indian city was selected to host the 2029 Senior World Weightlifting Championships?",o:["Ahmedabad","New Delhi","Mumbai","Pune"],a:0,s:"Ahmedabad was selected as host."},
+
+{q:"Which country hosted the 2026 World Weightlifting Championships?",o:["China","Japan","India","South Korea"],a:0,s:"The championships began in Ningbo, China."},
+
+{q:"Which city hosted the 2026 WorldSkills Competition?",o:["Shanghai","Beijing","Tokyo","Seoul"],a:0,s:"The 48th WorldSkills Competition was hosted in Shanghai."},
+
+{q:"Which Indian organisation was responsible for the first National Household Travel Survey?",o:["MoSPI","NITI Aayog","RBI","NHAI"],a:0,s:"The Ministry of Statistics and Programme Implementation conducted the survey."},
+
+{q:"Which international organisation is associated with the CICA Summit?",o:["Conference on Interaction and Confidence Building Measures in Asia","Central International Cooperation Agency","Council of International Cultural Associations","Committee for International Climate Action"],a:0,s:"CICA stands for Conference on Interaction and Confidence Building Measures in Asia."},
+
+{q:"Which organisation is responsible for the International Big Cat Alliance?",o:["Government of India-led international initiative","World Bank","WTO","International Union of Railways"],a:0,s:"IBCA is an India-led international initiative for conservation of seven big cat species."},
+
+{q:"Which country's parliament held a hung election in October 2026?",o:["Israel","Brazil","Poland","Mexico"],a:0,s:"Israel's Knesset election resulted in a hung parliament."},
+
+{q:"How many seats are there in Israel's Knesset?",o:["100","110","120","150"],a:2,s:"Israel's Knesset has 120 seats."},
+
+{q:"How many seats are required for a majority in Israel's 120-member Knesset?",o:["51","61","71","81"],a:1,s:"A majority requires 61 seats."},
+
+{q:"Which country hosted the G20 Foreign Ministers' meeting on 30-31 October 2026?",o:["USA","India","Brazil","South Africa"],a:0,s:"The meeting was held in Atlanta, United States."},
+
+{q:"How much funding did Quad ministers pledge for trusted AI in the Indo-Pacific on the sidelines of the G20 meeting?",o:["Over USD 25 million","Over USD 45 million","Over USD 65 million","Over USD 85 million"],a:3,s:"Quad ministers pledged over USD 85 million for trusted AI in the Indo-Pacific."},
+
+{q:"Who led the United Nations Security Council straw polls for the next Secretary-General in October 2026?",o:["Rebeca Grynspan","Amina Mohammed","Helen Clark","Michelle Bachelet"],a:0,s:"Costa Rica's Rebeca Grynspan led the straw polls."},
+
+{q:"Whose term as UN Secretary-General was scheduled to end on 31 December 2026?",o:["Ban Ki-moon","António Guterres","Kofi Annan","Boutros Boutros-Ghali"],a:1,s:"António Guterres' term was scheduled to end on 31 December 2026."},
+
+{q:"Which organisation removed four countries from its grey list during its October 2026 plenary in Paris?",o:["FATF","OECD","WTO","IMF"],a:0,s:"FATF removed Bulgaria, Côte d'Ivoire, DR Congo and Monaco from its grey list."},
+
+{q:"Who was the President of FATF during its October 2026 plenary?",o:["Giles Thomson","Mark Branson","Ravi Menon","T. Raja Kumar"],a:0,s:"Giles Thomson of the United Kingdom was FATF President."},
+
+{q:"Which Indian Navy vessel participated in the India-UK naval exercise KONKAN-26?",o:["INS Trishul","INS Sahyadri","INS Vikrant","INS Tarkash"],a:0,s:"INS Trishul participated with HMS Sutherland."},
+
+{q:"Which shipyard launched the Navy's first Fleet Support Ship Surya?",o:["Hindustan Shipyard","Cochin Shipyard","GRSE","Goa Shipyard"],a:0,s:"Surya was launched at Hindustan Shipyard, Visakhapatnam."},
+
+{q:"Which state hosted the 2026 SAREX maritime search and rescue exercise?",o:["Odisha","Goa","Kerala","Gujarat"],a:0,s:"SAREX-2026 was held off Paradip in Odisha."},
+
+{q:"Which organisation developed the first indigenous quadrivalent HPV vaccine Cervavac?",o:["Serum Institute of India","Bharat Biotech","Zydus Lifesciences","Biocon"],a:0,s:"Cervavac was developed by Serum Institute of India."},
+
+{q:"Which organisation gave prequalification to Cervavac in October 2026?",o:["WHO","UNICEF","Gavi","UNESCO"],a:0,s:"The World Health Organization granted prequalification to Cervavac."},
+
+{q:"Which state launched the Samaveshi Aajeevika Yojana for vulnerable households?",o:["Nagaland","Assam","Manipur","Tripura"],a:0,s:"Nagaland launched the scheme with BRAC International."},
+
+{q:"Which state hosted the first Commonwealth Kabaddi Championship in October 2026?",o:["Gujarat","Punjab","Haryana","Maharashtra"],a:0,s:"The first Commonwealth Kabaddi Championship was held in Ahmedabad, Gujarat."},
+
+{q:"Which team won the women's title at the first Commonwealth Kabaddi Championship?",o:["India","Uganda","Sri Lanka","Bangladesh"],a:0,s:"India defeated Uganda 35-15 in the women's final."},
+
+{q:"Which team did India defeat in the men's final of the first Commonwealth Kabaddi Championship?",o:["Sri Lanka","Pakistan","Bangladesh","Uganda"],a:0,s:"India defeated Sri Lanka 54-20 in the men's final."}
+
+];
+
+let current=0;
+let answers=new Array(questions.length).fill(null);
+let review=new Array(questions.length).fill(false);
+let submitted=false;
+let totalSeconds=60*60;
+let timerInterval;
+
+function loadQuestion(){
+ const q=questions[current];
+ document.getElementById("qNumber").innerText="Question "+(current+1)+" of "+questions.length;
+ let html=`<div class="question">${q.q}</div>`;
+ q.o.forEach((option,index)=>{
+  const checked=answers[current]===index?"checked":"";
+  const selected=answers[current]===index?"selected":"";
+  html+=`<label class="option ${selected}"><input type="radio" name="answer" value="${index}" ${checked} onchange="selectAnswer(${index})"><b>${String.fromCharCode(65+index)}.</b> ${option}</label>`;
+ });
+ document.getElementById("questionBox").innerHTML=html;
+ updatePalette();
+}
+
+function selectAnswer(index){
+ answers[current]=index;
+ updatePalette();
+ document.querySelectorAll(".option").forEach((el,i)=>el.classList.toggle("selected",i===index));
+}
+
+function nextQuestion(){
+ if(current<questions.length-1){current++;loadQuestion();}
+}
+
+function previousQuestion(){
+ if(current>0){current--;loadQuestion();}
+}
+
+function jumpQuestion(index){
+ current=index;
+ loadQuestion();
+}
+
+function toggleReview(){
+ review[current]=!review[current];
+ updatePalette();
+}
+
+function updatePalette(){
+ const palette=document.getElementById("palette");
+ let html="";
+ for(let i=0;i<questions.length;i++){
+  let cls="qbtn";
+  if(answers[i]!==null)cls+=" answered";
+  if(review[i])cls+=" reviewed";
+  if(i===current)cls+=" current";
+  html+=`<button class="${cls}" onclick="jumpQuestion(${i})">${i+1}</button>`;
+ }
+ palette.innerHTML=html;
+}
+
+function updateTimer(){
+ let minutes=Math.floor(totalSeconds/60);
+ let seconds=totalSeconds%60;
+ document.getElementById("timer").innerText=String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+ if(totalSeconds<=0){
+  clearInterval(timerInterval);
+  alert("Time Over! Test will be submitted automatically.");
+  submitTest(true);
+  return;
+ }
+ totalSeconds--;
+}
+
+function submitTest(auto=false){
+ if(submitted)return;
+ const attempted=answers.filter(a=>a!==null).length;
+ if(!auto&&!confirm("Are you sure you want to submit the test?\n\nAttempted: "+attempted+"/"+questions.length))return;
+ submitted=true;
+ clearInterval(timerInterval);
+
+ let correct=0,wrong=0,unattempted=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===null)unattempted++;
+  else if(answers[i]===q.a)correct++;
+  else wrong++;
+ });
+
+ const score=correct-(wrong*0.33);
+ document.getElementById("testArea").style.display="none";
+ document.getElementById("resultArea").style.display="block";
+ document.getElementById("finalScore").innerText="Final Score: "+score.toFixed(2)+" / "+questions.length;
+ document.getElementById("correctCount").innerText=correct;
+ document.getElementById("wrongCount").innerText=wrong;
+ document.getElementById("unattemptedCount").innerText=unattempted;
+ document.getElementById("scoreCell").innerText=score.toFixed(2);
+ document.getElementById("resultSummary").innerText="Correct = +1 | Wrong = −0.33 | Unattempted = 0";
+ showSolutions();
+ window.scrollTo(0,0);
+}
+
+function showSolutions(){
+ let html="";
+ questions.forEach((q,i)=>{
+  let status="",userAnswer="Not Attempted";
+  if(answers[i]===null){
+   status='<span class="unattempted">Unattempted</span>';
+  }else if(answers[i]===q.a){
+   status='<span class="correct">Correct</span>';
+   userAnswer=String.fromCharCode(65+answers[i])+". "+q.o[answers[i]];
+  }else{
+   status='<span class="wrong">Wrong</span>';
+   userAnswer=String.fromCharCode(65+answers[i])+". "+q.o[answers[i]];
+  }
+  html+=`<div class="solution"><b>Q${i+1}. ${q.q}</b><br><br><b>Your Answer:</b> ${userAnswer}<br><b>Status:</b> ${status}<br><br><b>Correct Answer:</b> <span class="correct">${String.fromCharCode(65+q.a)}. ${q.o[q.a]}</span><br><br><b>Explanation:</b> ${q.s}</div>`;
+ });
+ document.getElementById("solutions").innerHTML=html;
+}
+
+if(questions.length!==100){
+ console.warn("Question count is "+questions.length+"; expected 100.");
+}
+
+loadQuestion();
+timerInterval=setInterval(updateTimer,1000);
+</script>
+</body>
+</html>
